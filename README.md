@@ -3,7 +3,27 @@
 QueryChakra is an intelligent web application that converts natural language queries into SQL statements using AI models. It provides an intuitive interface for database interaction, conversation history management, and query execution with support for multiple AI providers.
 
 
-ACCESS IT FROM HERE : https://query-chakra-gcp-e1t8.onrender.com/
+**[Walk through an example](#try-an-example) · [Run the full app locally](#local-setup)**
+
+## Try an example
+
+Ask **Which products brought in the most paid revenue?** Then review the SQL and the result you would get from the sample orders.
+
+```sql
+SELECT product, SUM(quantity * unit_price_usd) AS revenue_usd
+FROM orders
+WHERE status = 'paid'
+GROUP BY product
+ORDER BY revenue_usd DESC, product;
+```
+
+| Product | Revenue (USD) |
+| --- | ---: |
+| Desk Pad | 84 |
+| Atlas Notebook | 54 |
+| Studio Pen | 48 |
+
+Open `docs/index.html` in your browser from a local checkout to explore all three worked examples and inspect the sample data. The showcase uses prepared SQL and results. The full app can generate SQL against your own database.
 
 ## Features
 
@@ -38,7 +58,7 @@ ACCESS IT FROM HERE : https://query-chakra-gcp-e1t8.onrender.com/
 - **Styling**: Tailwind CSS
 - **Database**: MySQL with SQLAlchemy ORM
 - **AI Models**: Ollama, Groq API
-- **Deployment**: Render (Web Service) + Google Cloud Platform (Database)
+- **Previous hosted setup**: Render (Web Service) + Google Cloud Platform (Database)
 
 ## Installation
 
@@ -54,8 +74,8 @@ ACCESS IT FROM HERE : https://query-chakra-gcp-e1t8.onrender.com/
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/yourusername/querychakra.git
-cd querychakra
+git clone https://github.com/fenil210/Query-Chakra.git
+cd Query-Chakra
 ```
 
 2. **Install dependencies**
@@ -65,7 +85,7 @@ pip install -r requirements.txt
 ```
 
 3. **Set up environment variables**
-   Create a `.env` file in the `config/` directory:
+   Set the following values in your local `config/.env`:
 
 ```env
 # Database Configuration
@@ -179,7 +199,11 @@ ollama pull llama3.1:8b
 | `/change_db`  | POST   | Switch database connection |
 | `/get_models` | GET    | Get available AI models    |
 
-## Deployment
+## Optional self-hosting
+
+### Static Showcase
+
+To publish the showcase with GitHub Pages, choose **Deploy from a branch** and select the default branch and the `/docs` folder as the publishing source.
 
 ### Render Deployment
 
